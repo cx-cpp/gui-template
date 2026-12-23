@@ -11,6 +11,10 @@ FetchContent_MakeAvailable(gui)
 
 add_executable(${PROJECT_NAME} src/main.cpp)
 target_link_libraries(${PROJECT_NAME} PRIVATE cx::gui)
+set_target_properties(${PROJECT_NAME} PROPERTIES WIN32_EXECUTABLE $<CONFIG:Release>)
+if(MSVC)
+  target_link_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:Release>:/ENTRY:mainCRTStartup>)
+endif()
 
 if(MINGW)
   target_link_options(${PROJECT_NAME} PRIVATE -static)
