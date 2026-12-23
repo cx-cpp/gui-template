@@ -1,0 +1,45 @@
+:root {
+    --main: #2563eb;
+}
+
+window {
+    padding: 24px;
+    align-items: center;
+    justify-content: center;
+    background: #f4f6f9;
+    color: #1f2937;
+}
+
+.card {
+    width: 320px;
+    padding: 24px;
+    gap: 14px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.title {
+    font-size: 22px;
+}
+
+input {
+    align-self: stretch;
+    background: white;
+    border: 1px solid #c8ced8;
+    border-radius: 8px;
+}
+
+input:focus {
+    border-color: var(--main);
+}
+
+button {
+    align-self: stretch;
+    padding: 10px;
+    background: var(--main);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 150ms;
+}
