@@ -1,15 +1,3 @@
-:root {
-    --main: #2563eb;
-}
-
-window {
-    padding: 24px;
-    align-items: center;
-    justify-content: center;
-    background: #f4f6f9;
-    color: #1f2937;
-}
-
 .card {
     width: 320px;
     padding: 24px;

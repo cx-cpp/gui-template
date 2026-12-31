@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.24)
+cmake_minimum_required(VERSION 3.18)
 project(myapp LANGUAGES C CXX)
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
@@ -6,18 +6,25 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 include(FetchContent)
-FetchContent_Declare(gui GIT_REPOSITORY https://github.com/cx-cpp/gui GIT_TAG main)
-FetchContent_MakeAvailable(gui)
+FetchContent_Declare(BeautyGui GIT_REPOSITORY https://github.com/cx-cpp/BeautyGui GIT_TAG main)
+FetchContent_MakeAvailable(BeautyGui)
 
-add_executable(${PROJECT_NAME} src/main.cpp)
+file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS src/*.cpp)
+add_executable(${PROJECT_NAME} ${APP_SOURCES})
+target_include_directories(${PROJECT_NAME} PRIVATE src)
 target_link_libraries(${PROJECT_NAME} PRIVATE cx::gui)
 
 if(MINGW)
   target_link_options(${PROJECT_NAME} PRIVATE -static)
 endif()
 
-add_custom_target(assets ALL
+add_custom_target(copy_files ALL
   COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${CMAKE_CURRENT_SOURCE_DIR}/assets $<TARGET_FILE_DIR:${PROJECT_NAME}>/assets)
+    ${CMAKE_CURRENT_SOURCE_DIR}/style $<TARGET_FILE_DIR:${PROJECT_NAME}>/style)
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/assets)
+  add_custom_command(TARGET copy_files POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+      ${CMAKE_CURRENT_SOURCE_DIR}/assets $<TARGET_FILE_DIR:${PROJECT_NAME}>/assets)
+endif()
 set_target_properties(${PROJECT_NAME} PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT ${PROJECT_NAME})
