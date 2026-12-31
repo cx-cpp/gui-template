@@ -1,16 +1,16 @@
 # gui-template
 
-A starter project for [cx::gui](https://github.com/cx-cpp/gui).
+A starter project for [BeautyGui](https://github.com/cx-cpp/BeautyGui) (`cx::gui`).
 
 ## Requirements
 
 - Git
-- CMake 3.24 or newer
+- CMake 3.18 or newer
 - A C++20 compiler
 
 ## Quick start
 
-```
+```bash
 git clone --depth 1 https://github.com/cx-cpp/gui-template myapp
 cd myapp
 cmake -S . -B build
@@ -33,8 +33,14 @@ On Linux, SDL3 also needs the [X11 or Wayland development packages](https://wiki
 
 | File | Purpose |
 |---|---|
-| `src/main.cpp` | The window and its widgets |
-| `assets/style.css` | The look. Saving it updates the running window. |
+| `src/main.cpp` | Creates the window and adds the components |
+| `src/greeting/` | The `greeting` component: its widgets and what happens when the button is clicked |
+| `style/style.css` | Styles for the whole window. It imports the CSS file of each component. |
+| `style/greeting.css` | Styles for the `greeting` component |
 | `CMakeLists.txt` | The build. Change `myapp` in `project()` to rename the program. |
 
-Keep the `assets` folder next to the program when you share it.
+Saving a CSS file updates the running window.
+
+To add a component, create `src/name/name.hpp` and `src/name/name.cpp`, add `style/name.css`, import it in `style/style.css` and add the component in `src/main.cpp`. The build finds every `.cpp` file in `src`.
+
+Put images and other files in an `assets` folder. The build copies `style` and `assets` next to the program. Keep them next to the program when you share it.
